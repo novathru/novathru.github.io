@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<defs><filter id="rings-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.6"/></filter><filter id="rings-blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.2"/></filter><filter id="rings-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" result="t"/><feColorMatrix in="t" values="0 0 0 0 .2  0 0 0 0 .1  0 0 0 0 .03  0 0 0 .5 0" result="g"/><feComposite in="g" in2="SourceGraphic" operator="in" result="m"/><feBlend in="SourceGraphic" in2="m" mode="multiply"/></filter><radialGradient id="rings-g1" cx="0.4" cy="0.35" r="0.8"><stop offset="0" stop-color="#FFD98A"/><stop offset="0.6" stop-color="#E3962E"/><stop offset="1" stop-color="#A3601C"/></radialGradient></defs>
+<ellipse cx="64" cy="117.5" rx="45.4" ry="4.5" fill="#000" opacity=".32" filter="url(#rings-soft)"/>
+<g transform="translate(-15.71 -12.57) scale(1.2857)">
+<path d="M20 70a24 14.399999999999999 0 1 0 48 0a24 14.399999999999999 0 1 0 -48 0zM30.799999999999997 70a13.200000000000001 7.68 0 1 1 26.400000000000002 0a13.200000000000001 7.68 0 1 1 -26.400000000000002 0z" fill="url(#rings-g1)" fill-rule="evenodd" filter="url(#rings-grain)"/>
+<path d="M60 58a22 13.2 0 1 0 44 0a22 13.2 0 1 0 -44 0zM69.9 58a12.100000000000001 7.04 0 1 1 24.200000000000003 0a12.100000000000001 7.04 0 1 1 -24.200000000000003 0z" fill="url(#rings-g1)" fill-rule="evenodd" filter="url(#rings-grain)"/>
+<path d="M54 88a20 12.0 0 1 0 40 0a20 12.0 0 1 0 -40 0zM63.0 88a11.0 6.4 0 1 1 22.0 0a11.0 6.4 0 1 1 -22.0 0z" fill="url(#rings-g1)" fill-rule="evenodd" filter="url(#rings-grain)"/>
+</g>
+</svg>

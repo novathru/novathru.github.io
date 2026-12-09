@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<defs><filter id="fish-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.6"/></filter><filter id="fish-blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.2"/></filter><filter id="fish-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" result="t"/><feColorMatrix in="t" values="0 0 0 0 .2  0 0 0 0 .1  0 0 0 0 .03  0 0 0 .5 0" result="g"/><feComposite in="g" in2="SourceGraphic" operator="in" result="m"/><feBlend in="SourceGraphic" in2="m" mode="multiply"/></filter><linearGradient id="fish-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE4BC"/><stop offset="0.5" stop-color="#EDC58A"/><stop offset="1" stop-color="#BB8846"/></linearGradient><linearGradient id="fish-g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD27A"/><stop offset="0.5" stop-color="#E39A35"/><stop offset="1" stop-color="#A35E16"/></linearGradient><linearGradient id="fish-g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE680"/><stop offset="1" stop-color="#F2A81D"/></linearGradient><radialGradient id="fish-g4" cx="0.42" cy="0.25" r="0.85"><stop offset="0" stop-color="#FDEBCB"/><stop offset="0.6" stop-color="#EFCB92"/><stop offset="1" stop-color="#BB8846"/></radialGradient></defs>
+<ellipse cx="64" cy="117.5" rx="45.4" ry="4.5" fill="#000" opacity=".32" filter="url(#fish-soft)"/>
+<g transform="translate(2.29 12.82) scale(0.9643)">
+<path d="M24 92h80v3c0 7-6 12-13 12H37c-7 0-13-5-13-12z" fill="url(#fish-g1)" filter="url(#fish-grain)"/>
+<path d="M8 74a4 4 0 0 1 4-4h104a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z" fill="url(#fish-g2)" filter="url(#fish-grain)"/>
+<path d="M16 74l6 3M30 73l5 4M96 74l6 3M108 73l4 4" stroke="#8E4E14" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+<path d="M40 66h40l-6 8-6-3-6 5-6-4-6 4-6-3z" fill="url(#fish-g3)" />
+<path d="M30 68c10-4 18 2 28-1s18 3 28 0 14 2 14 2l-2 4c-20 2-48 2-66 0z" fill="#FFFDF6"  stroke="#8C97A5" stroke-opacity=".55" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M22 66C22 44 40 34 64 34s42 10 42 32c0 3-2 5-5 5H27c-3 0-5-2-5-5z" fill="url(#fish-g4)" filter="url(#fish-grain)"/>
+<ellipse cx="52" cy="44" rx="16" ry="4" fill="#fff" opacity="0.5" filter="url(#fish-blur)" transform="rotate(-8 52 44)"/>
+</g>
+</svg>
