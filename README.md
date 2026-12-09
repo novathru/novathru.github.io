@@ -1,72 +1,91 @@
 # Nova
 
-**Voice in. Order out.** Nova takes drive-thru orders the way guests talk — priced and sent to your POS.
+> **Voice in. Order out.**
+> Nova takes drive-thru orders the way guests talk — priced and sent to your POS.
 
-[Website](https://novathru.github.io) · [Hear it take an order](https://novathru.github.io/#demo) · [Book a demo](https://github.com/novathru)
+**[Website](https://novathru.github.io)** · **[Hear it take an order](https://novathru.github.io/#demo)** · **[Book a demo](https://github.com/novathru)**
+
+---
+
+## Contents
+
+- [How it works](#how-it-works)
+- [Live demo](#live-demo)
+- [Integrations](#integrations)
+- [Features](#features)
+- [Operations](#operations)
+- [Platform](#platform)
+- [Contact](#contact)
 
 ---
 
 ## How it works
 
-From hello to the kitchen ticket in four steps.
+_From hello to the kitchen ticket in four steps._
 
-| Step                    | What Nova does                          |
-| ----------------------- | --------------------------------------- |
-| **Greets every car**    | Says hello the moment a car pulls up.   |
-| **Listens naturally**   | Waits through pauses, never talks over. |
-| **Builds the order**    | Matched to your menu, item by item.     |
-| **Sends it to the POS** | Sent the moment the guest is done.      |
+1. **Greets every car** — says hello the moment a car pulls up.
+2. **Listens naturally** — waits through pauses, never talks over.
+3. **Builds the order** — matched to your menu, item by item.
+4. **Sends it to the POS** — sent the moment the guest is done.
 
-Runs on the speaker you have · Every order checked against your live menu · Crew can step in at any moment
+Every step:
+
+- Runs on the speaker you have
+- Checks the order against your live menu
+- Lets your crew step in at any moment
 
 ## Live demo
 
-[Hear Nova take an order](https://novathru.github.io/#demo) — a sold-out item, an upsell, a change of mind.
+_A sold-out item, an upsell, a change of mind._
+
+▶ **[Hear Nova take an order](https://novathru.github.io/#demo)**
 
 ## Integrations
 
-Works with your lane. Connects to your speaker and POS — no new hardware.
+_Connects to your speaker and POS. No new hardware._
 
-- **Drive-thru audio** — HME, QD
-- **Point of sale** — Brink, Xenial, Aloha, RBI
+| Drive-thru audio | Point of sale                |
+| ---------------- | ---------------------------- |
+| HME · QD         | Brink · Xenial · Aloha · RBI |
 
-| Automation                | What it does                                                        |
-| ------------------------- | ------------------------------------------------------------------- |
-| **Menu sync**             | Items, sizes and prices come from your POS and stay current.        |
-| **Live availability**     | Sold-out items stop being offered, and an alternative is suggested. |
-| **Orders to the kitchen** | Confirmed orders are priced and sent on their own. No re-keying.    |
-| **Self-healing links**    | Dropped links reconnect; a car mid-order goes to your crew.         |
+What runs on its own:
+
+- **Menu sync** — items, sizes and prices come from your POS and stay current.
+- **Live availability** — sold-out items stop being offered, and an alternative is suggested.
+- **Orders to the kitchen** — confirmed orders are priced and sent on their own. No re-keying.
+- **Self-healing links** — dropped links reconnect; a car mid-order goes to your crew.
 
 ## Features
 
-Built for real drive-thrus — pauses, changes of mind, sold-outs, any language.
+_Pauses, changes of mind, sold-outs, any language._
 
-- **Natural turn-taking** — Nova waits through "uh… actually" and answers the moment the guest is done.
-- **Your languages** — English and Spanish built in, more as you need. Nova answers in the guest's.
-- **Your real menu** — synced from your POS. Nova only sells what's in stock.
-- **Smart upsells** — a combo, a size up or a dessert — offered once, never pushy.
-- **Crew handoff** — when something's off, Nova hands the lane to your crew, order attached.
+- **Natural turn-taking** — waits through "uh… actually" and answers the moment the guest is done.
+- **Your languages** — English and Spanish built in, more as you need. Answers in the guest's.
+- **Your real menu** — synced from your POS. Only sells what's in stock.
+- **Smart upsells** — a combo, a size up or a dessert. Offered once, never pushy.
+- **Crew handoff** — when something's off, your crew takes the lane, order attached.
 
 ## Operations
 
-Run every lane from one place — screens, live lanes, AI and team, all in the console.
+_Screens, live lanes, AI and team — all in the console._
 
 - **Order screen** — your menu on a screen at the speaker. What guests order lights up.
-- **Watch it live** — follow every lane's order from the console as it happens.
+- **Watch it live** — follow every lane's order as it happens.
 - **Your choice of AI** — OpenAI, Grok or ElevenLabs for each step, set per restaurant.
 - **Team access** — choose which restaurants each person sees.
 
 ## Platform
 
-Your brand, your data — each brand runs its own isolated core.
+_Your brand, your data. Each brand runs its own isolated core._
 
-| Pillar             | What it means                          |
-| ------------------ | -------------------------------------- |
-| **Fully isolated** | Own core, data and AI keys per brand.  |
-| **Local or cloud** | One binary or Docker, any server.      |
-| **Always online**  | Spare copies take over on any failure. |
-| **Browser tests**  | Try a store in a browser, no speaker.  |
+- **Fully isolated** — own core, data and AI keys per brand.
+- **Local or cloud** — one binary or Docker, any server.
+- **Always online** — spare copies take over on any failure.
+- **Browser tests** — try a store in a browser, no speaker needed.
+
+---
 
 ## Contact
 
-[novathru.github.io](https://novathru.github.io) · [GitHub](https://github.com/novathru)
+- Website — [novathru.github.io](https://novathru.github.io)
+- GitHub — [github.com/novathru](https://github.com/novathru)
