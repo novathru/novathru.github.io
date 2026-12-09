@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nova — the AI voice agent for drive-thrus</title>
+    <meta name="description" content="Nova is a native ordering voice agent for restaurant drive-thrus. It greets every car, takes the order in natural speech, upsells, and sends it straight to your POS." />
+    <meta name="theme-color" content="#071017" />
+    <link rel="canonical" href="https://novathru.github.io/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Nova — the AI voice agent for drive-thrus" />
+    <meta property="og:description" content="Every car greeted. Every order right. Straight to the kitchen." />
+    <meta property="og:url" content="https://novathru.github.io/" />
+
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="favicon.ico" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"> <path stroke-linecap="round" d="m5.23 18.354l-2.188-7.637c-.02-.074-.031-.11-.036-.14a.5.5 0 0 1 .443-.573c.03-.004.069-.004.146-.004H4.84c1.828 0 3.435 1.19 3.937 2.917c.1.345.422.583.787.583h4.874a.82.82 0 0 0 .787-.583C15.726 11.19 17.333 10 19.161 10h1.244c.077 0 .116 0 .146.004a.5.5 0 0 1 .443.574a1 1 0 0 1-.036.139l-2.187 7.637c-.503 1.754-.754 2.631-1.435 3.139c-.682.507-1.61.507-3.465.507h-3.742c-1.855 0-2.783 0-3.465-.507c-.681-.508-.932-1.385-1.435-3.14Z"/> <path d="M14 13V3.76c0-.83 0-1.245-.268-1.502C13.464 2 13.033 2 12.172 2h-.343c-.862 0-1.293 0-1.561.258C10 2.515 10 2.93 10 3.76V13"/> <path stroke-linecap="round" d="M10 8.134L8.2 4.47c-.43-.878-.646-1.317-1.042-1.44c-.396-.12-.808.125-1.632.618l-.221.132c-.785.469-1.177.703-1.28 1.101s.123.805.576 1.617L6.555 10M14 9.835l1.94-3.513c.438-.795.658-1.193 1.03-1.297c.373-.105.753.125 1.514.584l.197.12c.806.486 1.209.729 1.3 1.14c.093.41-.165.815-.68 1.625L18.344 10"/> </g></symbol>
+        <symbol id="i-transcript" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M18.966 10.835c-.233 3.573-3.065 6.42-6.621 6.653c-.606.04-1.226.093-1.845.093c-1.355 0-2.591-.116-3.871-.6c0 0-1.602 1.238-3.184.985c-.331-.053-.497-.08-.594-.273c-.097-.194.006-.387.212-.771c.348-.65.571-1.302.468-2.012c-.055-.371-.252-.701-.446-1.024l-.01-.016c-.543-.907-.97-1.935-1.04-3.035a16 16 0 0 1 0-2.122c.232-3.573 3.064-6.419 6.62-6.653c1.21-.08 2.477-.08 3.69 0c3.556.234 6.388 3.08 6.62 6.653c.046.699.046 1.423 0 2.122m-8.435 9.729a5.86 5.86 0 0 0 2.95 1.02c.5.033 1.01.075 1.52.075c1.116 0 2.134-.094 3.188-.486c0 0 1.32 1.005 2.622.8c.273-.044.41-.065.49-.223c.08-.157-.006-.314-.175-.626c-.287-.527-.47-1.057-.386-1.634c.045-.302.208-.57.367-.833l.008-.013c.447-.736.799-1.572.858-2.465c.037-.568.037-1.157 0-1.725a5.8 5.8 0 0 0-.315-1.535m-13.92-.813h5.525m-5.525-4.21h2.975"/></symbol>
+        <symbol id="i-order" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"> <path d="m17.5 8.75l-2.455 10.803a1.8 1.8 0 0 0 1.753 2.197H18"/> <path d="M19.22 21.75H4.78a1.78 1.78 0 0 1-1.727-2.213l2.19-8.757c.363-1.455.545-2.183 1.088-2.606c.542-.424 1.292-.424 2.792-.424h5.754c1.5 0 2.25 0 2.792.424c.543.423.725 1.15 1.088 2.606l2.19 8.757a1.782 1.782 0 0 1-1.728 2.213"/> <path d="M15 7.75v-2a3 3 0 1 0-6 0v2m1 3h2.5"/> </g></symbol>
+        <symbol id="i-spot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"> <path d="M5.172 3.171C4 4.343 4 6.23 4 10v4c0 3.771 0 5.657 1.172 6.828m0-17.657C6.343 2 8.229 2 12 2s5.657 0 6.828 1.171M5.172 20.828C6.343 22 8.229 22 12 22s5.657 0 6.828-1.172m0 0C20 19.657 20 17.771 20 14v-4c0-3.771 0-5.657-1.172-6.829m0 0"/> <path stroke-linecap="round" d="M12 11v2m0-7.5v2m0 9v2"/> </g></symbol>
+        <symbol id="i-recording" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 18v4m0-4h-.48A6.543 6.543 0 0 1 5 12m7 6h.48A6.543 6.543 0 0 0 19 12m-7 10h3m-3 0H9M8 6a4 4 0 1 1 8 0v5a4 4 0 0 1-8 0z"/></symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" d="M18.89 12.846c-.353 1.343-2.023 2.292-5.364 4.19c-3.23 1.835-4.845 2.752-6.146 2.384a3.25 3.25 0 0 1-1.424-.841C5 17.614 5 15.743 5 12s0-5.614.956-6.579a3.25 3.25 0 0 1 1.424-.84c1.301-.37 2.916.548 6.146 2.383c3.34 1.898 5.011 2.847 5.365 4.19a3.3 3.3 0 0 1 0 1.692Z"/></symbol>
+        <symbol id="i-pause" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M4 7c0-1.414 0-2.121.44-2.56C4.878 4 5.585 4 7 4s2.121 0 2.56.44C10 4.878 10 5.585 10 7v10c0 1.414 0 2.121-.44 2.56C9.122 20 8.415 20 7 20s-2.121 0-2.56-.44C4 19.122 4 18.415 4 17zm10 0c0-1.414 0-2.121.44-2.56C14.878 4 15.585 4 17 4s2.121 0 2.56.44C20 4.878 20 5.585 20 7v10c0 1.414 0 2.121-.44 2.56c-.439.44-1.146.44-2.56.44s-2.121 0-2.56-.44C14 19.122 14 18.415 14 17z"/></symbol>
+        <symbol id="i-adapter" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"> <path stroke-linecap="round" stroke-linejoin="round" d="M15.5 2v4m-7 0V2"/> <path d="M6.004 7.613C5.937 6.743 6.64 6 7.53 6h8.94c.89 0 1.593.743 1.526 1.613l-.184 2.379a9.9 9.9 0 0 1-1.68 4.785l-.6.885A3.08 3.08 0 0 1 12.983 17h-1.968a3.08 3.08 0 0 1-2.547-1.338l-.601-.885a9.9 9.9 0 0 1-1.68-4.785z"/> <path stroke-linecap="round" stroke-linejoin="round" d="M12 17v5M11 9h2"/> </g></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m5 14l3.5 3.5L19 6.5"/></symbol>
+        <symbol id="i-combo" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 22c-.818 0-1.6-.33-3.163-.99C4.946 19.366 3 18.543 3 17.16V7m9 15c.818 0 1.6-.33 3.163-.99C19.054 19.366 21 18.543 21 17.16V7m-9 15V11.355M8.326 9.691L5.405 8.278C3.802 7.502 3 7.114 3 6.5s.802-1.002 2.405-1.778l2.92-1.413C10.13 2.436 11.03 2 12 2s1.871.436 3.674 1.309l2.921 1.413C20.198 5.498 21 5.886 21 6.5s-.802 1.002-2.405 1.778l-2.92 1.413C13.87 10.564 12.97 11 12 11s-1.871-.436-3.674-1.309M6 12l2 1m9-9L7 9"/></symbol>
+        <symbol id="i-sold-out" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"> <path stroke-linejoin="round" d="M12 22c-.818 0-1.6-.33-3.163-.988C4.946 19.373 3 18.554 3 17.175V7.542M12 22c.818 0 1.6-.33 3.163-.988C19.054 19.373 21 18.554 21 17.175V7.542M12 22v-9.97m9-4.488c0 .613-.802 1-2.405 1.773l-2.92 1.41c-1.804.87-2.705 1.304-3.675 1.304m9-4.487c0-.612-.802-.999-2.405-1.772L17 5M3 7.542c0 .613.802 1 2.405 1.773l2.92 1.41c1.804.87 2.705 1.304 3.675 1.304M3 7.542c0-.612.802-.999 2.405-1.772L7 5m-1 8.026l2 .997"/> <path d="m10 2l2 2m0 0l2 2m-2-2l-2 2m2-2l2-2"/> </g></symbol>
+        <symbol id="i-location" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"> <path d="M3.5 10v5c0 2.828 0 4.243.879 5.121C5.257 21 6.672 21 9.5 21h5c2.828 0 4.243 0 5.121-.879c.879-.878.879-2.293.879-5.121v-5"/> <path d="M17 7.502a2.5 2.5 0 0 1-5-.002a2.5 2.5 0 0 1-5 0C7 8.88 5.827 10 4.379 10c-.78 0-1.479-.324-1.959-.84c-.825-.884-.294-2.186.394-3.172l.388-.53c.882-1.205 1.323-1.808 1.963-2.133S6.552 3 8.045 3l7.91.001c1.493 0 2.24 0 2.88.326c.64.324 1.08.927 1.962 2.133l.389.53c.688.986 1.22 2.288.394 3.173a2.67 2.67 0 0 1-1.959.839c-1.448 0-2.621-1.12-2.621-2.5M14.997 17c-.684.607-1.772 1-2.998 1S9.684 17.607 9 17"/> </g></symbol>
+    </svg>
+    <!-- Nav -->
+    <header class="nav" id="nav">
+        <div class="wrap nav-row">
+            <a href="#top" class="nav-logo" aria-label="Nova home">
+                <img src="assets/img/logo-light.svg" alt="Nova" />
+            </a>
+            <nav class="nav-links" aria-label="Main">
+                <a href="#integrations">Integrations</a>
+                <a href="#features">Features</a>
+                <a href="#platform">Platform</a>
+            </nav>
+            <a href="#contact" class="btn btn-sm btn-primary">Book a demo</a>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- Hero — full screen: the promise, and the one thing Nova does — messy speech in, a clean POS line out -->
+        <section class="hero">
+            <div class="backdrop" aria-hidden="true"><div class="bd-aurora"></div><div class="bd-fade"></div></div>
+            <div class="wrap hero-inner">
+                <div class="hero-copy">
+                    <span class="eyebrow"><span class="dot"></span> AI voice ordering for drive-thrus</span>
+                    <h1>Voice in.<br /><span class="grad">Order out.</span></h1>
+                    <p class="lead">Nova takes drive-thru orders the way guests talk — priced and sent to your POS.</p>
+                    <div class="hero-cta">
+                        <a href="#contact" class="btn btn-primary">Book a demo</a>
+                        <a href="#demo" class="btn btn-ghost">
+                            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11.24-6.86a1 1 0 0 0 0-1.72L9.5 4.28A1 1 0 0 0 8 5.14Z"/></svg>
+                            Hear it take an order
+                        </a>
+                    </div>
+                </div>
+
+                <!-- one exchange at the speaker: the guest asks, Nova answers -->
+                <div class="flow" id="flow" aria-hidden="true">
+                    <div class="fl-chat">
+                        <div class="fl-msg fl-guest">
+                            <span class="fl-av"><svg class="ic"><use href="#i-recording" /></svg></span>
+                            <div class="fl-bubble">
+                                <span class="fl-name">Guest</span>
+                                <p class="fl-said" id="fl-said">Hey, <span class="filler">um…</span> can I get a spicy chicken sandwich, make it a combo — <span class="filler">uh,</span> with onion rings?</p>
+                            </div>
+                        </div>
+                        <div class="fl-msg fl-agent">
+                            <div class="fl-bubble">
+                                <span class="fl-name">Nova</span>
+                                <p class="fl-reply" id="fl-reply">A Spicy Chicken Combo with onion rings — that's $9.19. Anything else?</p>
+                            </div>
+                            <span class="fl-av"><img src="assets/img/mark.svg" alt="" /></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 01 · How it works — four steps joined by a line; each card: a preview, what it does, two facts -->
+        <section class="section sec-light how" id="how">
+            <div class="wrap">
+                <div class="head">
+                    <div>
+                        <span class="kicker"><i>01</i>How it works</span>
+                        <h2>From speaker to kitchen</h2>
+                    </div>
+                    <p>From hello to the kitchen ticket in four steps.</p>
+                </div>
+
+                <ol class="steps">
+                    <li class="step">
+                        <span class="step-n"><b class="mono">01</b></span>
+                        <div class="step-card">
+                            <div class="sv" aria-hidden="true">
+                                <span class="sv-event"><svg class="ic"><use href="#i-location" /></svg>Car at the speaker</span>
+                                <span class="sv-bubble">Hi, welcome in! What can I get you?</span>
+                            </div>
+                            <h3>Greets every car</h3>
+                            <p>Says hello the moment a car pulls up.</p>
+                            <ul class="step-facts"><li><svg class="ic"><use href="#i-check" /></svg>Car detected by your speaker</li><li><svg class="ic"><use href="#i-check" /></svg>Greeting in your own voice</li></ul>
+                        </div>
+                    </li>
+                    <li class="step">
+                        <span class="step-n"><b class="mono">02</b></span>
+                        <div class="step-card">
+                            <div class="sv" aria-hidden="true">
+                                <span class="sv-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="gap"></i><i class="gap"></i><i class="gap"></i><i class="gap"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                                <span class="sv-tag wait">Pause — still listening</span>
+                            </div>
+                            <h3>Listens naturally</h3>
+                            <p>Waits through pauses, never talks over.</p>
+                            <ul class="step-facts"><li><svg class="ic"><use href="#i-check" /></svg>Expects your menu words</li><li><svg class="ic"><use href="#i-check" /></svg>Asks again when unclear</li></ul>
+                        </div>
+                    </li>
+                    <li class="step">
+                        <span class="step-n"><b class="mono">03</b></span>
+                        <div class="step-card">
+                            <div class="sv" aria-hidden="true">
+                                <span class="sv-line"><img src="assets/img/menu/sandwich.svg" alt="" /><span>#5 Combo</span><em>$8.49</em></span>
+                                <span class="sv-line"><img src="assets/img/menu/rings.svg" alt="" /><span>Onion Rings</span><em>+$0.70</em></span>
+                            </div>
+                            <h3>Builds the order</h3>
+                            <p>Matched to your menu, item by item.</p>
+                            <ul class="step-facts"><li><svg class="ic"><use href="#i-check" /></svg>Asks for sizes and choices</li><li><svg class="ic"><use href="#i-check" /></svg>Offers a swap for sold-outs</li></ul>
+                        </div>
+                    </li>
+                    <li class="step">
+                        <span class="step-n"><b class="mono">04</b></span>
+                        <div class="step-card">
+                            <div class="sv" aria-hidden="true">
+                                <span class="sv-ticket"><b>Order 1042</b><em>$9.19</em></span>
+                                <span class="sv-tag ok"><svg class="ic"><use href="#i-check" /></svg>Sent to POS</span>
+                            </div>
+                            <h3>Sends it to the POS</h3>
+                            <p>Sent the moment the guest is done.</p>
+                            <ul class="step-facts"><li><svg class="ic"><use href="#i-check" /></svg>Priced by your POS</li><li><svg class="ic"><use href="#i-check" /></svg>Printed in your kitchen</li></ul>
+                        </div>
+                    </li>
+                </ol>
+
+                <ul class="how-foot">
+                    <li><svg class="ic"><use href="#i-recording" /></svg>Runs on the speaker you have</li>
+                    <li><svg class="ic"><use href="#i-menu" /></svg>Every order checked against your live menu</li>
+                    <li><svg class="ic"><use href="#i-spot" /></svg>Crew can step in at any moment</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 02 · Demo — one recorded visit; the menu board follows the audio -->
+        <section class="drive" id="demo">
+            <div class="wrap drive-inner">
+                <div class="head head-dark">
+                    <div>
+                        <span class="kicker"><i>02</i>Live demo</span>
+                        <h2>Hear Nova take an order</h2>
+                    </div>
+                    <p>A sold-out item, an upsell, a change of mind.</p>
+                </div>
+
+                <div class="lane-scene is-idle" id="demo-box">
+                    <!-- the player: play, who has the lane, the visit's waveform, time, where, the running total -->
+                    <div class="lane-top">
+                        <button class="pbtn" id="demo-play" type="button" aria-label="Play">
+                            <svg class="ic i-play"><use href="#i-play" /></svg>
+                            <svg class="ic i-pause"><use href="#i-pause" /></svg>
+                        </button>
+                        <span class="b-live" id="b-live"><span class="bars" id="b-bars"><i></i><i></i><i></i><i></i><i></i></span><span class="who" id="b-who">Waiting for a car</span></span>
+                        <div class="timeline" id="timeline" role="slider" aria-label="Seek" tabindex="0">
+                            <div class="wave" id="wave"></div>
+                            <div class="wave wave-on" id="wave-on"></div>
+                            <div class="tl-head" id="tl-head"></div>
+                        </div>
+                        <span class="lt-sep" aria-hidden="true"></span>
+                        <!-- one fixed slot: where the lane is, or — for a moment — what Nova just handled -->
+                        <span class="lt-slot">
+                            <span class="b-place"><svg class="ic"><use href="#i-location" /></svg><span id="b-place">Downtown</span> · Lane 1</span>
+                            <span class="callout" id="callout"></span>
+                        </span>
+                        <span class="b-total" id="b-total"><svg class="ic"><use href="#i-order" /></svg><b id="b-sum">$0.00</b></span>
+                    </div>
+
+                    <!-- the menu board the driver reads — what's said lights up, what's ordered gets its count -->
+                    <div class="board" id="board">
+                        <div class="b-grid" id="b-grid"></div>
+                    </div>
+
+                    <button class="start" id="talk-start" type="button">
+                        <span class="start-ring"><svg class="ic"><use href="#i-play" /></svg></span>
+                        <b>Drive up</b>
+                        <span>About a minute · sound on</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03 · Integrations — set up like a real connections page: audio on one side, POS on the other, Nova between -->
+        <section class="section sec-soft" id="integrations">
+            <div class="wrap">
+                <div class="head">
+                    <div>
+                        <span class="kicker"><i>03</i>Integrations</span>
+                        <h2>Works with your lane</h2>
+                    </div>
+                    <p>Connects to your speaker and POS. No new hardware.</p>
+                </div>
+
+                <div class="hub">
+                    <div class="hub-col">
+                        <div class="hub-h"><span>Drive-thru audio</span><span class="mono">2</span></div>
+                        <ul class="conn">
+                            <li><span class="logo">HME</span><div><b>HME</b><span>Speaker &amp; headset</span></div><em>Audio in · out</em></li>
+                            <li><span class="logo">QD</span><div><b>QD</b><span>Speaker &amp; headset</span></div><em>Audio in · out</em></li>
+                        </ul>
+                    </div>
+
+                    <div class="hub-core" aria-hidden="true">
+                        <span class="hub-line"><i></i></span>
+                        <span class="hub-nova"><span class="hn-mark"><img src="assets/img/mark-live.svg" alt="" /></span><b>Nova</b></span>
+                        <span class="hub-line"><i></i></span>
+                    </div>
+
+                    <div class="hub-col">
+                        <div class="hub-h"><span>Point of sale</span><span class="mono">4</span></div>
+                        <ul class="conn" id="pos-list">
+                            <li><span class="logo">Br</span><div><b>Brink</b><span>Menu &amp; orders</span></div><em>Two-way sync</em></li>
+                            <li><span class="logo">Xe</span><div><b>Xenial</b><span>Menu &amp; orders</span></div><em>Two-way sync</em></li>
+                            <li><span class="logo">Al</span><div><b>Aloha</b><span>Menu &amp; orders</span></div><em>Two-way sync</em></li>
+                            <li><span class="logo">RBI</span><div><b>RBI</b><span>Menu &amp; orders</span></div><em>Two-way sync</em></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="autos">
+                    <article>
+                        <svg class="ic"><use href="#i-menu" /></svg>
+                        <h3>Menu sync</h3>
+                        <p>Items, sizes and prices come from your POS and stay current.</p>
+                    </article>
+                    <article>
+                        <svg class="ic"><use href="#i-sold-out" /></svg>
+                        <h3>Live availability</h3>
+                        <p>Sold-out items stop being offered, and an alternative is suggested.</p>
+                    </article>
+                    <article>
+                        <svg class="ic"><use href="#i-order" /></svg>
+                        <h3>Orders to the kitchen</h3>
+                        <p>Confirmed orders are priced and sent on their own. No re-keying.</p>
+                    </article>
+                    <article>
+                        <svg class="ic"><use href="#i-adapter" /></svg>
+                        <h3>Self-healing links</h3>
+                        <p>Dropped links reconnect; a car mid-order goes to your crew.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04 · Features — a bento: each tile shows the thing, not just names it -->
+        <section class="section sec-light" id="features">
+            <div class="wrap">
+                <div class="head">
+                    <div>
+                        <span class="kicker"><i>04</i>Features</span>
+                        <h2>Built for real drive-thrus</h2>
+                    </div>
+                    <p>Pauses, changes of mind, sold-outs, any language.</p>
+                </div>
+
+                <div class="bento">
+                    <article class="tile t-wide">
+                        <div class="viz viz-turn" aria-hidden="true">
+                            <div class="vt-row">
+                                <span class="vt-who g">Guest</span>
+                                <span class="vt-bars"><i style="--h:40%"></i><i style="--h:70%"></i><i style="--h:55%"></i><i style="--h:85%"></i><i style="--h:45%"></i><i style="--h:65%"></i></span>
+                                <span class="vt-gap">uh… still listening</span>
+                                <span class="vt-bars"><i style="--h:60%"></i><i style="--h:80%"></i><i style="--h:50%"></i><i style="--h:70%"></i></span>
+                                <span class="vt-end">done</span>
+                            </div>
+                            <div class="vt-row">
+                                <span class="vt-who n">Nova</span>
+                                <span class="vt-wait"></span>
+                                <span class="vt-bars n"><i style="--h:55%"></i><i style="--h:75%"></i><i style="--h:60%"></i><i style="--h:80%"></i><i style="--h:50%"></i></span>
+                            </div>
+                        </div>
+                        <h3>Natural turn-taking</h3>
+                        <p>Nova waits through "uh… actually" and answers the moment the guest is done.</p>
+                    </article>
+
+                    <article class="tile">
+                        <div class="viz viz-lang" aria-hidden="true">
+                            <span class="lg"><b>EN</b>What can I get for you?</span>
+                            <span class="lg on"><b>ES</b>¿Qué le puedo servir?</span>
+                        </div>
+                        <h3>Your languages</h3>
+                        <p>English and Spanish built in, more as you need. Nova answers in the guest's.</p>
+                    </article>
+
+                    <article class="tile">
+                        <div class="viz viz-menu" aria-hidden="true">
+                            <span><img src="assets/img/menu/taco.svg" alt="" />Fried Fish Taco<em>In stock</em></span>
+                            <span class="out"><img src="assets/img/menu/taco.svg" alt="" />Chicken Taco<em>Sold out</em></span>
+                        </div>
+                        <h3>Your real menu</h3>
+                        <p>Synced from your POS. Nova only sells what's in stock.</p>
+                    </article>
+
+                    <article class="tile">
+                        <div class="viz viz-offer" aria-hidden="true">
+                            <span class="of-q">"Make it a combo with fries and a drink?"</span>
+                            <span class="of-a"><svg class="ic"><use href="#i-combo" /></svg>Combo · +$2.50</span>
+                        </div>
+                        <h3>Smart upsells</h3>
+                        <p>A combo, a size up or a dessert — offered once, never pushy.</p>
+                    </article>
+
+                    <article class="tile">
+                        <div class="viz viz-hand" aria-hidden="true">
+                            <span class="hd-a"><img src="assets/img/mark.svg" alt="" />"One moment, please."</span>
+                            <span class="hd-b"><svg class="ic"><use href="#i-recording" /></svg>Crew has the lane</span>
+                        </div>
+                        <h3>Crew handoff</h3>
+                        <p>When something's off, Nova hands the lane to your crew, order attached.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 05 · Operations — what the owner runs: screens, live lanes, the AI, the team -->
+        <section class="section sec-light" id="operations">
+            <div class="wrap">
+                <div class="head">
+                    <div>
+                        <span class="kicker"><i>05</i>Operations</span>
+                        <h2>Run every lane from one place</h2>
+                    </div>
+                    <p>Screens, live lanes, AI and team, all in the console.</p>
+                </div>
+
+                <div class="ops">
+                    <article class="tile">
+                        <div class="viz viz-board" aria-hidden="true">
+                            <span class="mb on"><em>1</em><img src="assets/img/menu/sandwich.svg" alt="" /><b>Sandwich</b><i>$5.49</i></span>
+                            <span class="mb on"><em>1</em><img src="assets/img/menu/rings.svg" alt="" /><b>Onion Rings</b><i>$2.49</i></span>
+                            <span class="mb"><img src="assets/img/menu/fries.svg" alt="" /><b>Fries</b><i>$1.99</i></span>
+                            <span class="mb"><img src="assets/img/menu/drink.svg" alt="" /><b>Drink</b><i>$1.79</i></span>
+                        </div>
+                        <h3>Order screen</h3>
+                        <p>Your menu on a screen at the speaker. What guests order lights up.</p>
+                    </article>
+
+                    <article class="tile">
+                        <div class="viz viz-live" aria-hidden="true">
+                            <span class="lv on"><i></i>Downtown · Lane 1<span class="lv-bars"><em></em><em></em><em></em><em></em></span></span>
+                            <span class="lv"><i></i>Airport · Lane 2<b>Waiting</b></span>
+                        </div>
+                        <h3>Watch it live</h3>
+                        <p>Follow every lane's order from the console as it happens.</p>
+                    </article>
+
+                    <article class="tile">
+                        <div class="viz viz-ai" aria-hidden="true">
+                            <span class="ai-step"><i>Hear</i><b>ElevenLabs</b></span>
+                            <span class="ai-step"><i>Think</i><b>OpenAI</b></span>
+                            <span class="ai-step"><i>Speak</i><b>Grok</b></span>
+                        </div>
+                        <h3>Your choice of AI</h3>
+                        <p>OpenAI, Grok or ElevenLabs for each step, set per restaurant.</p>
+                    </article>
+
+                    <article class="tile">
+                        <div class="viz viz-team" aria-hidden="true">
+                            <span class="tm"><i>AD</i>Admin<b>All restaurants</b></span>
+                            <span class="tm"><i>SU</i>Support<b>Downtown</b></span>
+                        </div>
+                        <h3>Team access</h3>
+                        <p>Choose which restaurants each person sees.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 06 · Platform — one console, a core per brand, the lane's services; drawn as the system it is -->
+        <section class="section section-dark" id="platform">
+            <div class="wrap">
+                <div class="head head-dark">
+                    <div>
+                        <span class="kicker"><i>06</i>Platform</span>
+                        <h2>Your brand, your data</h2>
+                    </div>
+                    <p>Each brand runs its own isolated core.</p>
+                </div>
+
+                <div class="arch" aria-hidden="true">
+                    <div class="ar-col">
+                        <span class="ar-label">Manage</span>
+                        <div class="ar-console">
+                            <span class="ar-mark"><img src="assets/img/mark.svg" alt="" /></span>
+                            <b>Nova Console</b>
+                            <span>One sign-in for every brand</span>
+                            <ul><li>Restaurants</li><li>Menus</li><li>Members</li><li>Devices</li></ul>
+                        </div>
+                    </div>
+                    <div class="ar-link"><i></i></div>
+                    <div class="ar-col">
+                        <span class="ar-label">Isolated per brand</span>
+                        <div class="ar-cores">
+                            <div class="ar-core"><span class="ar-dot"></span><b>Brand A</b><span class="ar-tags"><em>Core</em><em>Database</em><em>Keys</em></span></div>
+                            <div class="ar-core"><span class="ar-dot"></span><b>Brand B</b><span class="ar-tags"><em>Core</em><em>Database</em><em>Keys</em></span></div>
+                            <div class="ar-core"><span class="ar-dot"></span><b>Brand C</b><span class="ar-tags"><em>Core</em><em>Database</em><em>Keys</em></span></div>
+                        </div>
+                    </div>
+                    <div class="ar-link"><i></i></div>
+                    <div class="ar-col">
+                        <span class="ar-label">Connects to</span>
+                        <div class="ar-cores">
+                            <div class="ar-svc"><svg class="ic"><use href="#i-recording" /></svg><b>Drive-thru speaker</b></div>
+                            <div class="ar-svc"><svg class="ic"><use href="#i-transcript" /></svg><b>Speech AI</b></div>
+                            <div class="ar-svc"><svg class="ic"><use href="#i-order" /></svg><b>POS &amp; kitchen</b></div>
+                        </div>
+                    </div>
+                </div>
+
+                <ul class="pillars">
+                    <li><svg class="ic"><use href="#i-spot" /></svg><b>Fully isolated</b><span>Own core, data and AI keys per brand.</span></li>
+                    <li><svg class="ic"><use href="#i-adapter" /></svg><b>Local or cloud</b><span>One binary or Docker, any server.</span></li>
+                    <li><svg class="ic"><use href="#i-combo" /></svg><b>Always online</b><span>Spare copies take over on any failure.</span></li>
+                    <li><svg class="ic"><use href="#i-check" /></svg><b>Browser tests</b><span>Try a store in a browser, no speaker.</span></li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" id="contact">
+        <div class="wrap">
+            <div class="foot-top">
+                <div class="foot-brand">
+                    <img src="assets/img/logo-light.svg" alt="Nova" class="footer-logo" />
+                    <p>The AI voice agent for drive-thrus. Every car greeted, every order right, straight to the kitchen.</p>
+                    <div class="foot-cta">
+                        <a href="mailto:hello@novathru.com?subject=Nova%20demo" class="btn btn-sm btn-primary">Book a demo</a>
+                        <a href="#demo" class="btn btn-sm btn-ghost">Hear it take an order</a>
+                    </div>
+                </div>
+                <nav class="foot-links" aria-label="Footer">
+                    <div><b>Product</b><a href="#how">How it works</a><a href="#demo">Live demo</a><a href="#integrations">Integrations</a><a href="#features">Features</a><a href="#operations">Operations</a><a href="#platform">Platform</a></div>
+                    <div><b>Integrations</b><a href="#integrations">Drive-thru audio</a><a href="#integrations">Point of sale</a><a href="#integrations">Menu sync</a><a href="#integrations">Live availability</a></div>
+                    <div><b>Contact</b><a href="mailto:hello@novathru.com">hello@novathru.com</a><a href="mailto:hello@novathru.com?subject=Nova%20demo">Book a demo</a></div>
+                </nav>
+            </div>
+            <div class="foot-bottom">
+                <span>© <span id="year">2026</span> Nova — Native Ordering Voice Agent</span>
+                <span class="foot-langs"><em>EN</em><em>ES</em>and more languages</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js" defer></script>
+</body>
+</html>
