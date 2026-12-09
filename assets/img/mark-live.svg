@@ -1,0 +1,120 @@
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="5.35 0 48 48"
+    fill="none"
+    role="img"
+    aria-label="Nova"
+>
+    <title>Nova</title>
+    <g>
+        <animateTransform
+            attributeName="transform"
+            type="rotate"
+            dur="3.2s"
+            repeatCount="indefinite"
+            calcMode="spline"
+            keyTimes="0;0.125;0.2;0.6375;1"
+            keySplines="0 0 1 1;0.5 0 0.75 0;0.37 0 0.63 1;0 0 1 1"
+            values="0 24 21;0 24 21;-48 24 21;0 24 21;0 24 21"
+        />
+        <path
+            class="nova-mark"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="3.4"
+            d="M33.99 24.24A10.5 10.5 0 0 1 14.01 24.24"
+        />
+    </g>
+    <path
+        class="nova-waves"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="3.4"
+        opacity="0"
+        d="M33.09 15.75A10.5 10.5 0 0 1 33.09 26.25"
+    >
+        <animateTransform
+            attributeName="transform"
+            type="translate"
+            dur="3.2s"
+            repeatCount="indefinite"
+            calcMode="spline"
+            keyTimes="0;0.2;0.4;0.8;0.9594;1"
+            keySplines="0 0 1 1;0.22 1 0.36 1;0 0 1 1;0.4 0 0.6 1;0 0 1 1"
+            values="0 0;0 0;6.2 0;6.2 0;7.4 0;7.4 0"
+        />
+        <animate
+            attributeName="opacity"
+            dur="3.2s"
+            repeatCount="indefinite"
+            calcMode="spline"
+            keyTimes="0;0.2;0.2003;0.8;0.9594;1"
+            keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0.4 0 0.6 1;0 0 1 1"
+            values="0;0;1;1;0;0"
+        />
+    </path>
+    <path
+        class="nova-waves"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="3.4"
+        opacity="0"
+        d="M39.29 15.75A10.5 10.5 0 0 1 39.29 26.25"
+    >
+        <animate
+            attributeName="d"
+            dur="3.2s"
+            repeatCount="indefinite"
+            calcMode="spline"
+            keyTimes="0;0.3187;0.5406;0.7594;0.9;1"
+            keySplines="0 0 1 1;0.22 1 0.36 1;0 0 1 1;0.4 0 0.6 1;0 0 1 1"
+            values="M39.29 15.75A10.5 10.5 0 0 1 39.29 26.25;M39.29 15.75A10.5 10.5 0 0 1 39.29 26.25;M43.93 13.08A15.85 15.85 0 0 1 43.93 28.92;M43.93 13.08A15.85 15.85 0 0 1 43.93 28.92;M44.97 12.48A17.05 17.05 0 0 1 44.97 29.52;M44.97 12.48A17.05 17.05 0 0 1 44.97 29.52"
+        />
+        <animate
+            attributeName="stroke-width"
+            dur="3.2s"
+            repeatCount="indefinite"
+            calcMode="spline"
+            keyTimes="0;0.3187;0.5406;0.7594;0.9;1"
+            keySplines="0 0 1 1;0.22 1 0.36 1;0 0 1 1;0.4 0 0.6 1;0 0 1 1"
+            values="3.4;3.4;1.7;1.7;1.7;1.7"
+        />
+        <animate
+            attributeName="opacity"
+            dur="3.2s"
+            repeatCount="indefinite"
+            calcMode="spline"
+            keyTimes="0;0.3187;0.4406;0.7594;0.9;1"
+            keySplines="0 0 1 1;0.4 0 0.6 1;0 0 1 1;0.4 0 0.6 1;0 0 1 1"
+            values="0;0;1;1;0;0"
+        />
+    </path>
+    <path
+        class="nova-mark"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="3.4"
+        d="M24 31.5v4.5M18.5 36h11"
+    />
+    <g>
+        <animateTransform
+            attributeName="transform"
+            type="translate"
+            dur="3.2s"
+            repeatCount="indefinite"
+            calcMode="spline"
+            keyTimes="0;0.0688;0.125;0.2;0.3563;1"
+            keySplines="0 0 1 1;0.5 0 0.75 0;0 0 1 1;0.37 0 0.63 1;0 0 1 1"
+            values="0 0;0 0;0 1.2;0 1.2;0 0;0 0"
+        />
+        <rect class="nova-mark" fill="currentColor" x="18" y="7" width="12" height="20" rx="6"/>
+    </g>
+</svg>

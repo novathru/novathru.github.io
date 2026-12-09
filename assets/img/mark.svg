@@ -1,0 +1,46 @@
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="5.35 0 48 48"
+    fill="none"
+    role="img"
+    aria-label="Nova"
+>
+    <title>Nova</title>
+    <rect class="nova-mark" fill="currentColor" x="18" y="7" width="12" height="20" rx="6"/>
+    <path
+        class="nova-mark"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="3.4"
+        d="M33.99 24.24A10.5 10.5 0 0 1 14.01 24.24"
+    />
+    <path
+        class="nova-mark"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="3.4"
+        d="M24 31.5v4.5M18.5 36h11"
+    />
+    <path
+        class="nova-waves"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="3.4"
+        d="M39.29 15.75A10.5 10.5 0 0 1 39.29 26.25"
+    />
+    <path
+        class="nova-waves"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="1.7"
+        d="M43.93 13.08A15.85 15.85 0 0 1 43.93 28.92"
+    />
+</svg>
