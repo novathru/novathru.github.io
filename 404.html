@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page not found — Nova</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#071017" />
+    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Geist:wght@400;600&family=Geist+Mono:wght@500&display=swap" />
+    <style>
+        /* the hero's canvas: the dark colour and one soft brand wash — flat, nothing running */
+        body {
+            margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 24px; box-sizing: border-box;
+            background: radial-gradient(55% 60% at 15% 15%, rgb(58 49 157 / .42), transparent 70%), radial-gradient(45% 50% at 75% 5%, rgb(24 60 116 / .3), transparent 70%), #071017;
+            color: #fff; font-family: "Geist", ui-sans-serif, system-ui, sans-serif; text-align: center;
+        }
+        main { display: flex; flex-direction: column; align-items: center; }
+        .logo { height: 28px; margin-bottom: 48px; }
+        .code { font: 500 12.5px "Geist Mono", ui-monospace, monospace; padding: 4px 10px; border-radius: 6px; color: #cad0fe; background: #1a1d3d; border: 1px solid #2a2e5c; }
+        h1 { margin: 18px 0 12px; font: 800 clamp(32px, 5vw, 48px) / 1.1 "Archivo", ui-sans-serif, sans-serif; letter-spacing: -.03em; }
+        p { margin: 0 0 32px; font-size: 17px; line-height: 1.6; color: rgb(255 255 255 / .6); }
+        .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+        .btn { box-sizing: border-box; display: inline-flex; align-items: center; height: 46px; padding: 0 20px; border-radius: 999px; font-weight: 600; font-size: 15px; color: #fff; text-decoration: none; transition: background .15s, border-color .15s; }
+        .btn-primary { background: #584ae8; }
+        .btn-primary:hover { background: #706efe; }
+        .btn-ghost { border: 1px solid rgb(255 255 255 / .2); }
+        .btn-ghost:hover { background: rgb(255 255 255 / .08); border-color: rgb(255 255 255 / .35); }
+    </style>
+</head>
+<body>
+    <main>
+        <a href="/" aria-label="Nova home"><img class="logo" src="/assets/img/logo-light.svg" alt="Nova" /></a>
+        <span class="code">404</span>
+        <h1>Page not found</h1>
+        <p>This page doesn't exist or has moved.</p>
+        <div class="cta">
+            <a class="btn btn-primary" href="/">Back to home</a>
+            <a class="btn btn-ghost" href="/#demo">Hear Nova take an order</a>
+        </div>
+    </main>
+</body>
+</html>
